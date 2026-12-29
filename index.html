@@ -1,19 +1,184 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy Birthday Chhutki</title>
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body>
-<div id="sky" aria-hidden="true"></div>
-<section id="lock" class="page on"><div class="card"><div class="bounce">🎀</div><h1>A surprise is waiting</h1><input id="pw" placeholder="Your nickname" aria-label="Nickname"><button id="open">Open with love</button><p id="err" role="status"></p></div></section>
-<nav id="nav" hidden></nav>
-<section id="home" class="page"><div class="bounce">🎂</div><h1 id="hello"></h1><p>Your own little pink world. Explore everything!</p><button data-go="wishes">Start the magic</button></section>
-<section id="wishes" class="page"><h2>Wishes for you</h2><div id="wishList"></div></section>
-<section id="photos" class="page"><h2>Our photos</h2><button id="slide">Play slideshow</button><div id="photoList" class="grid"></div></section>
-<section id="memories" class="page"><h2>Our memories</h2><div id="memList"></div></section>
-<section id="reasons" class="page"><h2>Why you are special</h2><p>Tap a heart to flip it.</p><div id="reasonList" class="grid"></div></section>
-<section id="games" class="page"><h2>Memory match</h2><div id="match" class="grid four"></div><p id="matchMsg"></p>
-<h2>Catch the hearts</h2><p id="score">Catch 10 hearts in 20 seconds</p><button id="start">Start</button><div id="arena"></div></section>
-<section id="wheel" class="page"><h2>Spin for your treat</h2><div class="pointer">▼</div><div id="disc">🎁</div><button id="spin">Spin</button><p id="won" role="status"></p><ul id="wheelList"></ul></section>
-<section id="quiz" class="page"><h2>Sibling quiz</h2><div class="card"><p id="q"></p><div id="answers"></div></div></section>
-<section id="gifts" class="page"><h2>Your gifts</h2><div id="giftList"></div><h2>Secret message</h2><p>Rub the card to reveal it.</p><div class="scratch"><p id="secret"></p><canvas id="scratch" width="300" height="140"></canvas></div></section>
-<section id="cake" class="page"><h2>Make a wish</h2><p>Tap every flame.</p><div id="candles"></div><div class="cake"></div><p id="done" role="status"></p></section>
-<section id="letter" class="page"><h2>A letter for you</h2><button id="env" class="env">💌</button><div id="text" class="card" hidden></div></section>
-<div id="big" hidden></div><button id="music" hidden>Pause music</button>
-<script src="js/config.js"></script><script src="js/app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff7eb3">
+<meta name="description" content="A little birthday surprise">
+<title>Happy Birthday Chhutki</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎈</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- LOCK -->
+<section id="lock" class="page on">
+  <div id="lockCard" class="card lock-card rv">
+    <div class="big-emoji">🎀</div>
+    <h1 class="gt">A surprise is waiting</h1>
+    <p class="lead">Only one special person knows the secret word…</p>
+    <form id="lockForm" autocomplete="off">
+      <input id="pw" type="text" placeholder="Your nickname" aria-label="Nickname" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button id="open" class="btn wide" type="submit">Open with love 💝</button>
+    </form>
+    <p id="err" class="err" role="alert"></p>
+    <p class="hint">Psst… tap the balloons 🎈</p>
+  </div>
+</section>
+
+<nav id="nav" aria-label="Pages" hidden></nav>
+
+<main>
+<!-- HOME -->
+<section id="home" class="page">
+  <div class="hero">
+    <div class="big-emoji rv">🎂</div>
+    <h1 id="hello" class="wave rv" style="--i:1"></h1>
+    <p class="lead rv" style="--i:2">Your own little pink world. Explore everything!</p>
+    <div class="rv" style="--i:3">
+      <button class="btn" type="button" data-go="wishes">Start the magic ✨</button>
+      <button id="release" class="btn ghost" type="button">Release balloons 🎈</button>
+    </div>
+    <p class="chip rv" style="--i:4">Tip: tap any balloon to pop it!</p>
+  </div>
+</section>
+
+<!-- WISHES -->
+<section id="wishes" class="page">
+  <h2 class="gt rv">Wishes for you</h2>
+  <p class="lead rv" style="--i:1">A few little wishes, from the heart.</p>
+  <div id="wishList" class="grid"></div>
+</section>
+
+<!-- PHOTOS -->
+<section id="photos" class="page">
+  <h2 class="gt rv">Our photos</h2>
+  <p class="lead rv" style="--i:1">Tap a photo to open it, or play them all.</p>
+  <div class="rv" style="--i:2"><button id="slide" class="btn" type="button">▶ Play slideshow</button></div>
+  <div id="photoList" class="photos"></div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories" class="page">
+  <h2 class="gt rv">Our memories</h2>
+  <p class="lead rv" style="--i:1">Little moments that made us, us.</p>
+  <div id="memList" class="timeline"></div>
+</section>
+
+<!-- REASONS -->
+<section id="reasons" class="page">
+  <h2 class="gt rv">Why you are special</h2>
+  <p class="lead rv" style="--i:1">Tap a heart to flip it.</p>
+  <div id="reasonList" class="grid small"></div>
+</section>
+
+<!-- GAMES -->
+<section id="games" class="page">
+  <h2 class="gt rv">Memory match</h2>
+  <div class="game rv" style="--i:1">
+    <div class="stats"><span class="pill">Moves: <b id="moves">0</b></span><span class="pill">Pairs: <b id="pairs">0</b>/6</span><button id="resetMatch" class="pill pill-btn" type="button">↻ Shuffle</button></div>
+    <div id="match" class="match"></div>
+    <p id="matchMsg" class="msg" role="status"></p>
+  </div>
+  <h2 class="gt rv" style="--i:2">Catch the hearts</h2>
+  <div class="game rv" style="--i:3">
+    <p id="score" class="msg" role="status">Catch 10 hearts in 20 seconds</p>
+    <div class="timer"><i id="timerBar"></i></div>
+    <div class="stats"><span class="pill">Time: <b id="timeLeft">20s</b></span></div>
+    <div id="arena" class="arena"></div>
+    <button id="start" class="btn" type="button">Start ▶</button>
+  </div>
+</section>
+
+<!-- WHEEL -->
+<section id="wheel" class="page">
+  <h2 class="gt rv">Spin for your treat</h2>
+  <div id="wheelWrap" class="wheel-wrap rv" style="--i:1">
+    <div class="pointer"></div>
+    <canvas id="disc" aria-hidden="true"></canvas>
+    <div class="hub">🎁</div>
+  </div>
+  <div class="rv" style="--i:2"><button id="spin" class="btn" type="button">Spin the wheel 🎡</button></div>
+  <p id="won" class="prize" role="status"></p>
+  <ul id="wheelList" class="chips"></ul>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="page">
+  <h2 class="gt rv">Sibling quiz</h2>
+  <div class="card quiz rv" style="--i:1">
+    <p id="qnum" class="qnum"></p>
+    <div class="progress"><i id="qbar"></i></div>
+    <p id="q" class="qtext"></p>
+    <div id="answers" class="answers"></div>
+  </div>
+</section>
+
+<!-- GIFTS -->
+<section id="gifts" class="page">
+  <h2 class="gt rv">Your gifts</h2>
+  <p class="lead rv" style="--i:1">Tap a box to unwrap it.</p>
+  <div id="giftList" class="gifts"></div>
+  <h2 class="gt rv" style="--i:2">Secret message</h2>
+  <p class="lead rv" style="--i:3">Rub the card to reveal it.</p>
+  <div class="scratch rv" style="--i:4"><p id="secret"></p><canvas id="scratch" aria-label="Scratch card"></canvas></div>
+</section>
+
+<!-- CAKE -->
+<section id="cake" class="page">
+  <h2 class="gt rv">Make a wish</h2>
+  <p class="lead rv" style="--i:1">Close your eyes, make a wish, then tap every flame.</p>
+  <div class="cake-scene rv" style="--i:2">
+    <div id="candles" class="candles"></div>
+    <div class="tier t1"></div>
+    <div class="tier t2"></div>
+    <div class="plate"></div>
+  </div>
+  <p id="done" class="prize" role="status"></p>
+  <button id="relight" class="btn ghost" type="button" hidden>Light them again 🕯️</button>
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="page">
+  <h2 class="gt rv">A letter for you</h2>
+  <div id="envWrap" class="rv" style="--i:1">
+    <button id="env" class="envelope" type="button" aria-label="Open the letter">
+      <span class="env-back"></span>
+      <span class="env-paper">For you 💗</span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="seal">💌</span>
+    </button>
+    <p class="lead">Tap the envelope</p>
+  </div>
+  <div id="text" class="card letter" hidden>
+    <p id="letterBody" class="letter-body"></p>
+    <p id="sign" class="sign"></p>
+    <button id="skip" class="btn ghost small" type="button" hidden>Show all</button>
+  </div>
+</section>
+</main>
+
+<!-- PHOTO VIEWER -->
+<div id="big" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <div class="lb-stage"><img id="lbImg" alt="Photo"></div>
+  <button id="lbClose" class="lb-btn lb-close" type="button" aria-label="Close">✕</button>
+  <button id="lbPrev" class="lb-btn lb-prev" type="button" aria-label="Previous photo">‹</button>
+  <button id="lbNext" class="lb-btn lb-next" type="button" aria-label="Next photo">›</button>
+  <div class="lb-bar"><span id="lbCount"></span><button id="lbPlay" class="btn small" type="button">▶ Play</button></div>
+</div>
+
+<button id="music" class="fab music" type="button" aria-label="Pause music" hidden><span class="eq"><i></i><i></i><i></i><i></i></span><span class="note">♪</span></button>
+<div id="popCount" class="fab pops" hidden title="Balloons popped">🎈 <b id="popN">0</b></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
+
